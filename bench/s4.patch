@@ -1,0 +1,238 @@
+diff --git a/go/go.mod b/go/go.mod
+index bfc9651..33d9cc8 100644
+--- a/go/go.mod
++++ b/go/go.mod
+@@ -2,7 +2,7 @@ module github.com/leonardaustin/xbuild-cache-bench/go
+ 
+ go 1.26.0
+ 
+-require github.com/caddyserver/caddy/v2 v2.11.8
++require github.com/caddyserver/caddy/v2 v2.11.9
+ 
+ require (
+ 	cel.dev/cel-go v0.32.0 // indirect
+@@ -47,7 +47,7 @@ require (
+ 	github.com/fxamacker/cbor/v2 v2.9.4 // indirect
+ 	github.com/go-chi/chi/v5 v5.4.0 // indirect
+ 	github.com/go-jose/go-jose/v3 v3.0.5 // indirect
+-	github.com/go-jose/go-jose/v4 v4.1.5 // indirect
++	github.com/go-jose/go-jose/v4 v4.1.6 // indirect
+ 	github.com/go-logr/logr v1.4.4 // indirect
+ 	github.com/go-logr/stdr v1.2.2 // indirect
+ 	github.com/go-sql-driver/mysql v1.10.1 // indirect
+diff --git a/go/go.sum b/go/go.sum
+index 6443212..799620a 100644
+--- a/go/go.sum
++++ b/go/go.sum
+@@ -90,8 +90,8 @@ github.com/beorn7/perks v1.0.1/go.mod h1:G2ZrVWU2WbWT9wwq4/hrbKbnv/1ERSJQ0ibhJ6r
+ github.com/bits-and-blooms/bitset v1.20.0/go.mod h1:7hO7Gc7Pp1vODcmWvKMRA9BNmbv6a/7QIWpPxHddWR8=
+ github.com/bits-and-blooms/bitset v1.25.0 h1:0Ro0qF4abCkM6SqWPVj29sFhAbMPAZpaDD7xhJ10beM=
+ github.com/bits-and-blooms/bitset v1.25.0/go.mod h1:7hO7Gc7Pp1vODcmWvKMRA9BNmbv6a/7QIWpPxHddWR8=
+-github.com/caddyserver/caddy/v2 v2.11.8 h1:E2pv1BoZ5bJaWqFkU6QvLa21iGAX8bDzlEQG4dDQ/Vc=
+-github.com/caddyserver/caddy/v2 v2.11.8/go.mod h1:r8BAzVRMkDEgSi6ckDR57rxeGvylYFeGZZZ8ut7N5hQ=
++github.com/caddyserver/caddy/v2 v2.11.9 h1:bhZtcRKQOq0fuLvEgCdPYvUxXyGn9kzjG4lh2332DTE=
++github.com/caddyserver/caddy/v2 v2.11.9/go.mod h1:jctG0eTy0tC4ST/Q7GIPKIfxox7mhSCtcwlwF82HLVM=
+ github.com/caddyserver/certmagic v0.25.6 h1:vHMtFSLKTa6kuZz6w0SnRMpQ388tSkww8ye355BgAM4=
+ github.com/caddyserver/certmagic v0.25.6/go.mod h1:xq6cRNimqW+Tv91XNc5lNHs2XYTsLhQhYiH01H4AySs=
+ github.com/caddyserver/zerossl v0.1.6 h1:1yrhTx5DWi43wOJPQ+Y4mVl++EPmSqqT/4REW//lsas=
+@@ -161,8 +161,8 @@ github.com/go-chi/chi/v5 v5.4.0 h1:+ufzvFTGKyin26Or5DLrlIDq4ygIDBVcj7oVNeeaYFE=
+ github.com/go-chi/chi/v5 v5.4.0/go.mod h1:d1IG7GtKPSjPyBP365PH8sAGVHk3qfB/IhjFNRH1wWM=
+ github.com/go-jose/go-jose/v3 v3.0.5 h1:BLLJWbC4nMZOfuPVxoZIxeYsn6Nl2r1fITaJ78UQlVQ=
+ github.com/go-jose/go-jose/v3 v3.0.5/go.mod h1:5b+7YgP7ZICgJDBdfjZaIt+H/9L9T/YQrVfLAMboGkQ=
+-github.com/go-jose/go-jose/v4 v4.1.5 h1:RjgjO2LOtWOJKUC5wpwY9LR3B3vwVAz6JS2YHfYU6eA=
+-github.com/go-jose/go-jose/v4 v4.1.5/go.mod h1:x4oUasVrzR7071A4TnHLGSPpNOm2a21K9Kf04k1rs08=
++github.com/go-jose/go-jose/v4 v4.1.6 h1:sNRkftxFJxwsILiQukqp5z83QBSmntVwmgRY7AqBDO4=
++github.com/go-jose/go-jose/v4 v4.1.6/go.mod h1:x4oUasVrzR7071A4TnHLGSPpNOm2a21K9Kf04k1rs08=
+ github.com/go-logr/logr v1.2.2/go.mod h1:jdQByPbusPIv2/zmleS9BjJVeZ6kBagPoEUsqbVz/1A=
+ github.com/go-logr/logr v1.4.4 h1:tG4xh9yMsRCAiodLVTxyrkzSZ9+o0L1Kg/+cPVcbP/8=
+ github.com/go-logr/logr v1.4.4/go.mod h1:9T104GzyrTigFIr8wt5mBrctHMim0Nb2HLGrmQ40KvY=
+diff --git a/py/poetry.lock b/py/poetry.lock
+index b842740..1879d07 100644
+--- a/py/poetry.lock
++++ b/py/poetry.lock
+@@ -82,14 +82,14 @@ files = [
+ 
+ [[package]]
+ name = "fastapi"
+-version = "0.128.0"
++version = "0.128.1"
+ description = "FastAPI framework, high performance, easy to learn, fast to code, ready for production"
+ optional = false
+ python-versions = ">=3.9"
+ groups = ["main"]
+ files = [
+-    {file = "fastapi-0.128.0-py3-none-any.whl", hash = "sha256:aebd93f9716ee3b4f4fcfe13ffb7cf308d99c9f3ab5622d8877441072561582d"},
+-    {file = "fastapi-0.128.0.tar.gz", hash = "sha256:1cc179e1cef10a6be60ffe429f79b829dce99d8de32d7acb7e6c8dfdf7f2645a"},
++    {file = "fastapi-0.128.1-py3-none-any.whl", hash = "sha256:ee82146bbf91ea5bbf2bb8629e4c6e056c4fbd997ea6068501b11b15260b50fb"},
++    {file = "fastapi-0.128.1.tar.gz", hash = "sha256:ce5be4fa26d4ce6f54debcc873d1fb8e0e248f5c48d7502ba6c61457ab2dc766"},
+ ]
+ 
+ [package.dependencies]
+@@ -981,4 +981,4 @@ files = [
+ [metadata]
+ lock-version = "2.1"
+ python-versions = ">=3.12,<3.13"
+-content-hash = "f48502b17a30ab1b6e520fd42d8c48a4104e4e49128a6bd1d763199838287602"
++content-hash = "d4659ad13f4b55ed032b259a1711c703322bbe3ffde7a29388de4285d326d632"
+diff --git a/py/pyproject.toml b/py/pyproject.toml
+index 77a08e6..ec3ee5b 100644
+--- a/py/pyproject.toml
++++ b/py/pyproject.toml
+@@ -3,7 +3,7 @@ name = "signals"
+ version = "0.1.0"
+ requires-python = ">=3.12,<3.13"
+ dependencies = [
+-  "fastapi==0.128.0",
++  "fastapi==0.128.1",
+   "httpx==0.28.1",
+   "numpy==2.4.1",
+   "pandas==2.3.3",
+diff --git a/py/requirements.txt b/py/requirements.txt
+index 648ac6f..c002ad5 100644
+--- a/py/requirements.txt
++++ b/py/requirements.txt
+@@ -4,7 +4,7 @@ anyio==4.16.0
+ certifi==2026.11.20
+ cloudpickle==3.1.3
+ colorama==0.4.6 ; sys_platform == 'win32'
+-fastapi==0.128.0
++fastapi==0.128.1
+ h11==0.16.0
+ httpcore==1.0.9
+ httpx==0.28.1
+diff --git a/py/uv.lock b/py/uv.lock
+index 740a50c..8487e20 100644
+--- a/py/uv.lock
++++ b/py/uv.lock
+@@ -62,7 +62,7 @@ wheels = [
+ 
+ [[package]]
+ name = "fastapi"
+-version = "0.128.0"
++version = "0.128.1"
+ source = { registry = "https://pypi.org/simple" }
+ dependencies = [
+     { name = "annotated-doc" },
+@@ -70,9 +70,9 @@ dependencies = [
+     { name = "starlette" },
+     { name = "typing-extensions" },
+ ]
+-sdist = { url = "https://files.pythonhosted.org/packages/52/08/8c8508db6c7b9aae8f7175046af41baad690771c9bcde676419965e338c7/fastapi-0.128.0.tar.gz", hash = "sha256:1cc179e1cef10a6be60ffe429f79b829dce99d8de32d7acb7e6c8dfdf7f2645a", size = 365682, upload-time = "2025-12-27T15:21:13.714Z" }
++sdist = { url = "https://files.pythonhosted.org/packages/f6/59/28bde150415783ff084334e3de106eb7461a57864cf69f343950ad5a5ddd/fastapi-0.128.1.tar.gz", hash = "sha256:ce5be4fa26d4ce6f54debcc873d1fb8e0e248f5c48d7502ba6c61457ab2dc766", size = 374260, upload-time = "2026-02-04T17:35:10.542Z" }
+ wheels = [
+-    { url = "https://files.pythonhosted.org/packages/5c/05/5cbb59154b093548acd0f4c7c474a118eda06da25aa75c616b72d8fcd92a/fastapi-0.128.0-py3-none-any.whl", hash = "sha256:aebd93f9716ee3b4f4fcfe13ffb7cf308d99c9f3ab5622d8877441072561582d", size = 103094, upload-time = "2025-12-27T15:21:12.154Z" },
++    { url = "https://files.pythonhosted.org/packages/1a/08/3953db1979ea131c68279b997c6465080118b407f0800445b843f8e164b3/fastapi-0.128.1-py3-none-any.whl", hash = "sha256:ee82146bbf91ea5bbf2bb8629e4c6e056c4fbd997ea6068501b11b15260b50fb", size = 103810, upload-time = "2026-02-04T17:35:08.02Z" },
+ ]
+ 
+ [[package]]
+@@ -378,7 +378,7 @@ dependencies = [
+ 
+ [package.metadata]
+ requires-dist = [
+-    { name = "fastapi", specifier = "==0.128.0" },
++    { name = "fastapi", specifier = "==0.128.1" },
+     { name = "httpx", specifier = "==0.28.1" },
+     { name = "numpy", specifier = "==2.4.1" },
+     { name = "pandas", specifier = "==2.3.3" },
+diff --git a/ts/package-lock.json b/ts/package-lock.json
+index 36ae28b..fd2c6cb 100644
+--- a/ts/package-lock.json
++++ b/ts/package-lock.json
+@@ -18,7 +18,7 @@
+         "d3": "7.9.2",
+         "date-fns": "4.4.0",
+         "lodash-es": "4.18.1",
+-        "papaparse": "5.7.1",
++        "papaparse": "5.7.2",
+         "react": "19.3.1",
+         "react-dom": "19.3.1",
+         "react-hook-form": "7.94.0",
+@@ -9596,9 +9596,9 @@
+       }
+     },
+     "node_modules/papaparse": {
+-      "version": "5.7.1",
+-      "resolved": "https://registry.npmjs.org/papaparse/-/papaparse-5.7.1.tgz",
+-      "integrity": "sha512-qOR+UDWv6D3hMxnWWOk0ZpBdCkd+kw5Yh7aXOaNSQU8A+73EA2bhW7EiUix/hY0yulUi5FRvt7PpYSI2VDvY0g==",
++      "version": "5.7.2",
++      "resolved": "https://registry.npmjs.org/papaparse/-/papaparse-5.7.2.tgz",
++      "integrity": "sha512-yRPSoKeuvndaxIyK7YYBQ0ZA9OvF7DkDIH4PYB5Ro7lUi3nB8hQhqELHlJ1DwyrTa25jORyhyiG0OsN1RbBdhA==",
+       "license": "MIT"
+     },
+     "node_modules/parent-module": {
+diff --git a/ts/package.json b/ts/package.json
+index c90e8f9..241f4e7 100644
+--- a/ts/package.json
++++ b/ts/package.json
+@@ -19,7 +19,7 @@
+     "d3": "7.9.2",
+     "date-fns": "4.4.0",
+     "lodash-es": "4.18.1",
+-    "papaparse": "5.7.1",
++    "papaparse": "5.7.2",
+     "react": "19.3.1",
+     "react-dom": "19.3.1",
+     "react-hook-form": "7.94.0",
+diff --git a/ts/pnpm-lock.yaml b/ts/pnpm-lock.yaml
+index f06a5ee..4280644 100644
+--- a/ts/pnpm-lock.yaml
++++ b/ts/pnpm-lock.yaml
+@@ -39,8 +39,8 @@ importers:
+         specifier: 4.18.1
+         version: 4.18.1
+       papaparse:
+-        specifier: 5.7.1
+-        version: 5.7.1
++        specifier: 5.7.2
++        version: 5.7.2
+       react:
+         specifier: 19.3.1
+         version: 19.3.1
+@@ -3157,8 +3157,8 @@ packages:
+     resolution: {integrity: sha512-LaNjtRWUBY++zB5nE/NwcaoMylSPk+S+ZHNB1TzdbMJMny6dynpAGt7X/tl/QYq3TIeE6nxHppbo2LGymrG5Pw==}
+     engines: {node: '>=10'}
+ 
+-  papaparse@5.7.1:
+-    resolution: {integrity: sha512-qOR+UDWv6D3hMxnWWOk0ZpBdCkd+kw5Yh7aXOaNSQU8A+73EA2bhW7EiUix/hY0yulUi5FRvt7PpYSI2VDvY0g==}
++  papaparse@5.7.2:
++    resolution: {integrity: sha512-yRPSoKeuvndaxIyK7YYBQ0ZA9OvF7DkDIH4PYB5Ro7lUi3nB8hQhqELHlJ1DwyrTa25jORyhyiG0OsN1RbBdhA==}
+ 
+   parent-module@1.0.1:
+     resolution: {integrity: sha512-GQ2EWRpQV8/o+Aw8YqtfZZPfNRWZYkbidE9k5rpl/hC3vtHHBfGm2Ifi6qWV+coDGkrUKZAxE3Lot5kcsRlh+g==}
+@@ -7401,7 +7401,7 @@ snapshots:
+     dependencies:
+       p-limit: 3.1.0
+ 
+-  papaparse@5.7.1: {}
++  papaparse@5.7.2: {}
+ 
+   parent-module@1.0.1:
+     dependencies:
+diff --git a/ts/yarn.lock b/ts/yarn.lock
+index e8bf3e1..b0b340b 100644
+--- a/ts/yarn.lock
++++ b/ts/yarn.lock
+@@ -6992,10 +6992,10 @@ __metadata:
+   languageName: node
+   linkType: hard
+ 
+-"papaparse@npm:5.7.1":
+-  version: 5.7.1
+-  resolution: "papaparse@npm:5.7.1"
+-  checksum: 10c0/623319ba95fb35b3d1b105810649545e2e615b842c4ed2fb76217640a0e3343f51ef09163b32bff8df9f47efaa7e528457773da5b434fbf95beee742f3854a1b
++"papaparse@npm:5.7.2":
++  version: 5.7.2
++  resolution: "papaparse@npm:5.7.2"
++  checksum: 10c0/c972043024026c644866b46a4ebef3af7d5a5ef6babaedb9b332de2c2f86fbec1dd10974d40674a5b932549846ebd34907c6df5ae6915a796ddcece1fa728ef3
+   languageName: node
+   linkType: hard
+ 
+@@ -8069,7 +8069,7 @@ __metadata:
+     jsdom: "npm:27.4.0"
+     lodash-es: "npm:4.18.1"
+     msw: "npm:2.15.0"
+-    papaparse: "npm:5.7.1"
++    papaparse: "npm:5.7.2"
+     prettier: "npm:3.10.3"
+     react: "npm:19.3.1"
+     react-dom: "npm:19.3.1"

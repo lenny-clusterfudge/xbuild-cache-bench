@@ -1,0 +1,7 @@
+{
+  "smoke": [
+    {"variant":"py/uv","scenario":"smoke","block":"smoke","runner":"ubuntu-24.04","arm":"GH"},
+    {"variant":"ts/pnpm","scenario":"smoke","block":"smoke","runner":"ubuntu-24.04","arm":"GH"}
+  ],
+  "jobs": []
+}

@@ -1,0 +1,41 @@
+name: Build and test the image
+description: Share one build context across cache backends
+inputs:
+  variant:
+    required: true
+    description: Docker variant
+  block:
+    required: true
+    description: Block identifier
+runs:
+  using: composite
+  steps:
+    - name: Prepare context
+      shell: bash
+      run: |
+        mkdir docker/go docker/ts
+        cp go/*.go go/go.mod go/go.sum docker/go/
+        cp -R ts/src ts/package*.json ts/index.html ts/*.ts ts/tsconfig.json docker/ts/
+    - uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069 # v4.4.1
+      with:
+        version: v0.38.0
+    - if: inputs.variant == 'docker/xbuild'
+      uses: leonardaustin/xbuild-buildkit-action@cd317a19b9d513f922a7652bd6941b0044c05425 # v1.2.0
+      with:
+        context: docker
+        tag: bench:local
+    - if: inputs.variant != 'docker/xbuild'
+      uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc # v7.4.0
+      env:
+        DOCKER_BUILD_RECORD_UPLOAD: false
+      with:
+        context: docker
+        tags: bench:local
+        load: true
+        cache-from: ${{ inputs.variant == 'docker/gha' && 'type=gha,scope=bench' || format('type=registry,ref=ghcr.io/{0}:cache-{1}', github.repository, inputs.block) }}
+        cache-to: ${{ github.event_name != 'pull_request' && (inputs.variant == 'docker/gha' && 'type=gha,scope=bench,mode=max' || format('type=registry,ref=ghcr.io/{0}:cache-{1},mode=max', github.repository, inputs.block)) || '' }}
+    - name: Test image
+      shell: bash
+      run: |
+        docker run --rm bench:local bench-version
+        docker run --rm bench:local list-modules | grep -x http.handlers.file_server
