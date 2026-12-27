@@ -85,7 +85,8 @@ func ms(a, b time.Time) string {
 	return strconv.FormatInt(b.Sub(a).Milliseconds(), 10)
 }
 
-var marker = regexp.MustCompile(`BENCH variant=([a-z/]+) scenario=([A-Za-z0-9]+) block=([A-Za-z0-9_.-]+) runner=([a-z0-9-]+) arm=([A-Z0-9.]+)`)
+var marker = regexp.MustCompile(`BENCH variant=([a-z/]+) scenario=([A-Za-z0-9]+) block=([A-Za-z0-9_.-]+) runner=([a-z0-9.-]+) arm=([A-Z0-9.]+)`)
+var sent = regexp.MustCompile(`Sent ([0-9]+) of ([0-9]+) \(100(?:\.0+)?%\)`)
 var size = regexp.MustCompile(`(?i)cache size:?\s*~?([\d.]+\s*[KMGT]?i?B)(?:\s*\(([0-9]+) B\))?`)
 var signal = regexp.MustCompile(`(?i)cache-hit=(true|false)|cache (restored from key|not found|saved with key|hit|miss)|found cache for|cache restored successfully|cache entry not found|importing cache manifest|exporting cache`)
 var cached = regexp.MustCompile(`#[0-9]+ CACHED\b`)
@@ -97,7 +98,7 @@ func parseLog(log []byte) (cell, []string) {
 		c = cell{string(m[1]), string(m[2]), string(m[3]), string(m[4]), string(m[5]), 0}
 	}
 	// Only retain matched phrases and sizes. Never store arbitrary log lines.
-	var hits, down, up, hashes []string
+	var hits, down, up, uploads, hashes []string
 	save := false
 	for _, line := range strings.Split(string(log), "\n") {
 		if strings.Contains(line, "Post job cleanup.") {
@@ -105,6 +106,9 @@ func parseLog(log []byte) (cell, []string) {
 		}
 		if s := signal.FindString(line); s != "" {
 			hits = append(hits, s)
+		}
+		if m := sent.FindStringSubmatch(line); save && m != nil && m[1] == m[2] {
+			uploads = append(uploads, m[1]+" B")
 		}
 		if m := size.FindStringSubmatch(line); m != nil {
 			value := m[1]
@@ -120,6 +124,9 @@ func parseLog(log []byte) (cell, []string) {
 		if h := digest.FindString(line); h != "" {
 			hashes = append(hashes, h)
 		}
+	}
+	if len(up) == 0 {
+		up = uploads
 	}
 	evidence := strings.ToLower(strings.Join(hits, " | "))
 	kind := ""

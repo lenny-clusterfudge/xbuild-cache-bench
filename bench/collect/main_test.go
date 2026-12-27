@@ -100,3 +100,14 @@ func TestMissingDefault(t *testing.T) {
 		t.Fatal("accepted missing default branch")
 	}
 }
+
+func TestSmokeLog(t *testing.T) {
+	// Captured from the first GitHub-hosted smoke run.
+	c, s := parseLog([]byte("BENCH variant=ts/pnpm scenario=smoke block=smoke runner=ubuntu-24.04 arm=GH\ncache-hit=false\nPost job cleanup.\nSent 11468800 of 89173910 (12.9%)\nSent 89173910 of 89173910 (100.0%)"))
+	if c.Runner != "ubuntu-24.04" || c.Variant != "ts/pnpm" || c.Arm != "GH" {
+		t.Errorf("marker: %+v", c)
+	}
+	if s[0] != "miss" || s[3] != "89173910 B" {
+		t.Errorf("stats: %v", s)
+	}
+}
