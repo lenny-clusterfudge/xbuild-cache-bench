@@ -1,0 +1,59 @@
+name: ISO cache controls
+on:
+  push:
+    paths: [.github/workflows/iso.yml]
+  pull_request:
+    paths: [README.md, .github/workflows/iso.yml]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  iso-actions:
+    runs-on: xit-medium-x64
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Restore fixture
+        id: cache
+        uses: actions/cache@v4
+        with:
+          path: iso-fixture
+          key: iso-cache-fixture-20261227-v1
+      - name: Check fixture
+        env:
+          HIT: ${{ steps.cache.outputs.cache-hit }}
+        run: |
+          mkdir -p iso-fixture
+          if [ "$HIT" != true ]; then printf 'iso-cache-fixture-v1\n' > iso-fixture/marker; fi
+          test -f iso-fixture/marker
+          echo "ISO actions hit=$HIT size=$(wc -c < iso-fixture/marker) sha256=$(sha256sum iso-fixture/marker | cut -d ' ' -f1)"
+
+  iso-go:
+    runs-on: xit-medium-x64
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+        with:
+          go-version: '1.26.11'
+          cache: false
+      - name: Build fixture
+        working-directory: go
+        run: |
+          go build -trimpath -buildvcs=false -o server .
+          echo "ISO go size=$(wc -c < server) sha256=$(sha256sum server | cut -d ' ' -f1)"
+
+  iso-buildkit:
+    runs-on: xit-medium-x64
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: ./docker
+        with:
+          variant: docker/xbuild
+          block: iso-cache-fixture-20261227-v1
