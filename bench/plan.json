@@ -1,7 +1,27 @@
 {
   "smoke": [
-    {"variant":"py/uv","scenario":"smoke","block":"smoke","runner":"ubuntu-24.04","arm":"GH"},
-    {"variant":"ts/pnpm","scenario":"smoke","block":"smoke","runner":"ubuntu-24.04","arm":"GH"}
+    {
+      "variant": "py/uv",
+      "scenario": "smoke",
+      "block": "smoke",
+      "runner": "ubuntu-24.04",
+      "arm": "GH"
+    },
+    {
+      "variant": "ts/pnpm",
+      "scenario": "smoke",
+      "block": "smoke",
+      "runner": "ubuntu-24.04",
+      "arm": "GH"
+    }
   ],
-  "jobs": []
+  "jobs": [
+    {
+      "variant": "go/default",
+      "scenario": "S1",
+      "block": "XB0-1798399907145789000",
+      "runner": "xit-medium-x64",
+      "arm": "XB0"
+    }
+  ]
 }
