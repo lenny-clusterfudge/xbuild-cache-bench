@@ -19,7 +19,7 @@ def analyse(series: Series):
     values = pd.Series(series.samples, dtype="float64[pyarrow]")
     freq, power = periodogram(values.to_numpy())
     lags = pd.concat([values.shift(i) for i in range(1, 9)], axis=1)
-    model = RandomForestRegressor(n_estimators=112, max_depth=8, random_state=42)
+    model = RandomForestRegressor(n_estimators=160, max_depth=8, random_state=42)
     train = lags.iloc[8:].to_numpy(dtype=float)
     target = values.iloc[8:].to_numpy()
     model.fit(train, target)
