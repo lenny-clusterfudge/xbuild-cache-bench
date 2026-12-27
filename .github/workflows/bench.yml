@@ -45,7 +45,7 @@ jobs:
   measure:
     needs: plan
     if: needs.plan.outputs.measure != '[]'
-    name: ${{ matrix.variant }}
+    name: ${{ matrix.variant }}-${{ matrix.block }}
     strategy:
       fail-fast: false
       matrix:
@@ -86,6 +86,7 @@ jobs:
           version: '0.14.0'
           enable-cache: true
           cache-dependency-glob: py/uv.lock
+          cache-suffix: ${{ matrix.block }}
       - name: Install Python dependencies
         if: startsWith(matrix.variant, 'py/')
         working-directory: py
@@ -184,7 +185,7 @@ jobs:
   publish:
     needs: plan
     if: github.event_name == 'push' && needs.plan.outputs.publish != '[]'
-    name: ${{ matrix.variant }}
+    name: ${{ matrix.variant }}-${{ matrix.block }}
     strategy:
       fail-fast: false
       matrix:

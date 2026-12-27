@@ -32,8 +32,8 @@ runs:
         context: docker
         tags: bench:local
         load: true
-        cache-from: ${{ inputs.variant == 'docker/gha' && 'type=gha,scope=bench' || format('type=registry,ref=ghcr.io/{0}:cache-{1}', github.repository, inputs.block) }}
-        cache-to: ${{ github.event_name != 'pull_request' && (inputs.variant == 'docker/gha' && 'type=gha,scope=bench,mode=max' || format('type=registry,ref=ghcr.io/{0}:cache-{1},mode=max', github.repository, inputs.block)) || '' }}
+        cache-from: ${{ inputs.variant == 'docker/gha' && format('type=gha,scope=bench-{0}', inputs.block) || format('type=registry,ref=ghcr.io/{0}:cache-{1}', github.repository, inputs.block) }}
+        cache-to: ${{ github.event_name != 'pull_request' && (inputs.variant == 'docker/gha' && format('type=gha,scope=bench-{0},mode=max', inputs.block) || format('type=registry,ref=ghcr.io/{0}:cache-{1},mode=max', github.repository, inputs.block)) || '' }}
     - name: Test image
       shell: bash
       run: |

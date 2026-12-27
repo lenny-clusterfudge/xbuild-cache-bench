@@ -65,6 +65,7 @@ type times struct {
 	End   time.Time `json:"completed_at"`
 }
 type job struct {
+	Labels []string
 	times
 	ID               int64
 	Name, Conclusion string
@@ -90,6 +91,7 @@ var sent = regexp.MustCompile(`Sent ([0-9]+) of ([0-9]+) \(100(?:\.0+)?%\)`)
 var size = regexp.MustCompile(`(?i)cache size:?\s*~?([\d.]+\s*[KMGT]?i?B)(?:\s*\(([0-9]+) B\))?`)
 var signal = regexp.MustCompile(`(?i)cache-hit=(true|false)|cache (restored from key|not found|saved with key|hit|miss)|found cache for|cache restored successfully|cache entry not found|importing cache manifest|exporting cache`)
 var cached = regexp.MustCompile(`#[0-9]+ CACHED\b`)
+var kit = regexp.MustCompile(`imported=(true|false) cached_steps=([0-9]+) solve_ms=([0-9]+)`)
 var digest = regexp.MustCompile(`\b[0-9a-f]{64}  (server|dist/assets/[a-zA-Z0-9_.-]+\.js)`)
 
 func parseLog(log []byte) (cell, []string) {
@@ -144,15 +146,14 @@ func parseLog(log []byte) (cell, []string) {
 	if strings.HasPrefix(c.Variant, "docker/") {
 		count = strconv.Itoa(len(cached.FindAll(log, -1)))
 	}
-	return c, []string{kind, evidence, strings.Join(down, "|"), strings.Join(up, "|"), count, strings.Join(hashes, "|")}
+	imported, solve := "", ""
+	if m := kit.FindSubmatch(log); m != nil {
+		imported, count, solve = string(m[1]), string(m[2]), string(m[3])
+	}
+	return c, []string{kind, evidence, strings.Join(down, "|"), strings.Join(up, "|"), count, strings.Join(hashes, "|"), imported, solve}
 }
 
-func cloudWatch(_ job) string {
-	// TODO: join XBuild restore/flush, hits, bytes, image, instance and cost by job ID.
-	return ""
-}
-
-var header = []string{"run_id", "job_id", "sha", "attempt", "variant", "scenario", "block", "runner", "arm", "runner_name", "conclusion", "queue_ms", "wall_ms", "steps_ms", "cache_hit", "cache_evidence", "download_sizes", "upload_sizes", "cached_steps", "artifact_sha256", "cloudwatch"}
+var header = []string{"run_id", "job_id", "sha", "attempt", "variant", "scenario", "block", "runner", "arm", "runner_name", "conclusion", "queue_ms", "wall_ms", "steps_ms", "cache_hit", "cache_evidence", "download_sizes", "upload_sizes", "cached_steps", "artifact_sha256", "imported", "solve_ms", "started_ms", "ended_ms", "cloud_status"}
 
 func collect(out string, id int64, sha string, expected []cell) (retErr error) {
 	run := strconv.FormatInt(id, 10)
@@ -178,7 +179,7 @@ func collect(out string, id int64, sha string, expected []cell) (retErr error) {
 		return err
 	}
 	if info.Size() == 0 {
-		if err = writer.Write(header); err != nil {
+		if err = writer.Write(append(header, cloudFields...)); err != nil {
 			return err
 		}
 	}
@@ -188,6 +189,10 @@ func collect(out string, id int64, sha string, expected []cell) (retErr error) {
 		want[c]++
 	}
 	var problem error
+	cloud, cloudErr := cloudWatch(invoke, id, result.Jobs)
+	if cloudErr != nil {
+		fmt.Fprintln(os.Stderr, "CloudWatch:", cloudErr)
+	}
 	measured := 0
 	for _, j := range result.Jobs {
 		if j.Name == "plan" || j.Name == "publish" || j.Name == "measure" {
@@ -212,7 +217,20 @@ func collect(out string, id int64, sha string, expected []cell) (retErr error) {
 		}
 		row := []string{run, jobID, j.SHA, strconv.Itoa(j.Attempt), c.Variant, c.Scenario, c.Block, c.Runner, c.Arm, j.Runner, j.Conclusion, ms(j.Created, j.Start), ms(j.Start, j.End), strings.Join(steps, " | ")}
 		row = append(row, stats...)
-		if err = writer.Write(append(row, cloudWatch(j))); err != nil {
+		status := "n/a"
+		if j.xbuildLabel() != "" {
+			status = "missing"
+			if cloudErr != nil {
+				status = "error"
+			} else if cloud[j.ID]["final_ms"] != "" {
+				status = "final"
+			}
+		}
+		row = append(row, epoch(j.Start), epoch(j.End), status)
+		for _, k := range cloudFields {
+			row = append(row, cloud[j.ID][k])
+		}
+		if err = writer.Write(row); err != nil {
 			return err
 		}
 		fmt.Println(jobID, c.Variant, c.Runner, j.Conclusion)
@@ -225,4 +243,11 @@ func collect(out string, id int64, sha string, expected []cell) (retErr error) {
 		return errors.New("unexpected number of measured jobs")
 	}
 	return problem
+}
+
+func epoch(t time.Time) string {
+	if t.IsZero() {
+		return ""
+	}
+	return strconv.FormatInt(t.UnixMilli(), 10)
 }

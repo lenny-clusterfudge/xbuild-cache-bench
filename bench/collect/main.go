@@ -137,7 +137,7 @@ func main() {
 func run() (retErr error) {
 	arm := flag.String("arm", "GH", "GH, XB0, XB0.5 or XB1")
 	dry := flag.Bool("dry-run", true, "preview only; explicitly set false to run one block")
-	rotated := flag.Bool("epoch-rotated", false, "operator already rotated this block's XBuild epoch")
+	calibrate := flag.Bool("calibrate", false, "run only the cold seed")
 	existing := flag.Int64("run", 0, "read only this existing workflow run")
 	dir := flag.String("out", "", "new directory for results and waiter files")
 	flag.Parse()
@@ -158,11 +158,9 @@ func run() (retErr error) {
 	rand.Shuffle(len(tail), func(i, j int) { tail[i], tail[j] = tail[j], tail[i] })
 	if *existing == 0 {
 		fmt.Printf("%s default %s, block %s, one GitHub cache purge before S1\n", repo, branch, block)
-		if *arm != "GH" {
-			fmt.Println("Operator: rotate the XBuild epoch for this bench repository before this block. Confirm with -epoch-rotated.")
-			if !*dry && !*rotated {
-				return errors.New("epoch rotation unconfirmed")
-			}
+		if *calibrate {
+			batches = batches[:1]
+			warm = nil
 		}
 		if *dry {
 			return json.NewEncoder(os.Stdout).Encode(batches)

@@ -25,7 +25,7 @@ go run . -dry-run -arm XB0
 
 Each invocation covers one randomized block. Use `GH`, `XB0`, `XB0.5` (Go only), or `XB1`. To collect a completed run without changing the repository, use `go run . -run RUN_ID -out NEW_DIRECTORY`.
 
-A live block requires `-dry-run=false`. **This deletes the repository's GitHub Actions caches** after matching the API name, numeric ID and default branch, then pushes commits and creates real PRs from a temporary clone. For XBuild, rotate the repository's epoch separately before the block and pass `-epoch-rotated`. The collector never rotates epochs or deletes registry caches. GHCR tags include the unique block ID.
+A live block requires `-dry-run=false`. **This deletes the repository's GitHub Actions caches** after matching the API name, numeric ID and default branch, then pushes commits and creates real PRs from a temporary clone. Use -calibrate with -arm XB0 for S1 alone. Job names, uv keys, Docker GHA scopes and GHCR tags use the block ID. Other setup actions use the guarded purge. The XBuild BuildKit action has no scope input and may reuse prior runs.
 
 1. S1 seeds the default branch with every applicable variant. The commit also stores the S2 matrix.
 2. S2 changes only this README. The workflow selects the warm matrix by commit subject.
@@ -34,4 +34,4 @@ A live block requires `-dry-run=false`. **This deletes the repository's GitHub A
 
 The collector closes successful measurement PRs without merging and restores the idle plan at the end. On failure, inspect the current plan, open measurement PR and waiter files before starting another block.
 
-The results directory contains separate waiter JSON and stderr files plus `jobs.csv`. Each measured job has one row. Queue and wall times are separate. Step durations include setup, tests, builds and post steps. Restore time within a setup action is included in that action's duration. Cache evidence contains matched phrases and reported sizes. Blank values mean the metric was unavailable. The CloudWatch hook is empty.
+The results directory contains separate waiter JSON and stderr files plus `jobs.csv`. Each measured job has one row. Queue and wall times are separate. Step durations include setup, tests, builds and post steps. Restore time within a setup action is included in that action's duration. Cache evidence contains matched phrases and reported sizes. Blank values mean the metric was unavailable. XBuild rows use read-only Logs Insights queries in scratch, eu-west-1. The collector joins job IDs to final metrics through slots. Only named fields are retained.
