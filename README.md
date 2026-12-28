@@ -38,5 +38,3 @@ The results directory contains separate waiter JSON and stderr files plus `jobs.
 
 Warm run XB0-1798402517024174000
 Fork test: main
-
-ISO round 2 trigger
